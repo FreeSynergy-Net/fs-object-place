@@ -91,3 +91,14 @@ fn debug_never_prints_the_coordinate() {
         "{shown}"
     );
 }
+
+/// The bound is checked before trim and parse: 1024 bytes are looked at, 1025 are refused unread.
+#[test]
+fn the_raw_bound_is_exactly_1024_bytes() {
+    let body = "geo:1,2;x=";
+    let at = format!("{body}{}", "a".repeat(1024 - body.len()));
+    assert_eq!(at.len(), 1024);
+    assert!(Place::parse(&at).is_ok());
+    let over = format!("{at}a");
+    assert_eq!(Place::parse(&over).unwrap_err(), PlaceProblem::BadPlace);
+}

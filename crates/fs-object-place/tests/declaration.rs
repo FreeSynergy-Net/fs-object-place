@@ -13,7 +13,7 @@ fn id() -> fs_object::ObjectId {
 fn the_golden_declaration_row_of_the_place_kind() {
     assert_eq!(
         declaration_of::<PlaceKind>(),
-        Declaration::new(Marking::Sensitive, Sight::Owner, AiCeiling::Read)
+        Declaration::new(Marking::Sensitive, Sight::Owner, AiCeiling::None)
     );
     assert_eq!(PlaceKind::VERSION, 1);
     assert_eq!(PlaceKind::NAME, "place");
