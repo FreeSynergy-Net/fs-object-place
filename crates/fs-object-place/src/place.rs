@@ -17,7 +17,7 @@ const RAW_LIMIT: usize = 1024;
 
 /// A point on Earth in WGS 84. Always valid: NaN and infinity never get in, `-0.0` is stored as `0.0`, longitude 180 is stored as
 /// -180, so equality and hash by the bits of the numbers are exact.
-#[derive(Clone, Copy, Debug)]
+#[derive(Clone, Copy)]
 pub struct Place {
     lat: f64,
     lon: f64,
@@ -137,6 +137,13 @@ impl Place {
             o(self.alt),
             o(self.uncertainty),
         ]
+    }
+}
+
+/// A place is where a person may be: the bare `Debug` (a log line, a panic text) never prints a coordinate.
+impl std::fmt::Debug for Place {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str("Place(<masked>)")
     }
 }
 

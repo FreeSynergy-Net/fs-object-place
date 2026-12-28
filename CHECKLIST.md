@@ -7,3 +7,4 @@
 - [ ] 28.12. The wasm32 check; the line for this crate in the wasm crate list of the release tool.
 - [ ] 28.12. Doors row: a kind crate depends only on `fs-object`, never on another kernel crate, also not as a dev-dependency.
 - [ ] 28.12. Release 0.1.0 after the rows; the org repo and the allowed-sources line are made by their owners.
+- [ ] 28.12. Card (advisor row, K3): a coarse read of a place for AI seats and shares is a later decision of the map module's sheet, not of this kind. A public place (a venue) becomes a separate kind that HOLDS a place value; `place` is never loosened.

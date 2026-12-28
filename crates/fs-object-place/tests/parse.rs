@@ -68,3 +68,26 @@ fn a_huge_text_is_refused_before_it_is_looked_at() {
     let big = format!("geo:1,2;{}", "x".repeat(10_000));
     assert_eq!(Place::parse(&big).unwrap_err(), PlaceProblem::BadPlace);
 }
+
+#[test]
+fn a_pole_has_longitude_zero() {
+    assert_eq!(
+        Place::parse("geo:90,45").unwrap(),
+        Place::parse("geo:90,0").unwrap()
+    );
+    assert_eq!(
+        Place::parse("geo:-90,-120").unwrap().to_geo_uri(),
+        "geo:-90,0"
+    );
+}
+
+/// Canary: no coordinate reaches a log through `Debug`.
+#[test]
+fn debug_never_prints_the_coordinate() {
+    let p = Place::parse("geo:48.2010,16.3695").unwrap();
+    let shown = format!("{p:?}");
+    assert!(
+        !shown.contains("48.2") && !shown.contains("16.36"),
+        "{shown}"
+    );
+}
