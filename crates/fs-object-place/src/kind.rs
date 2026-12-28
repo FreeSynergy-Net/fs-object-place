@@ -15,7 +15,7 @@ impl Declared for PlaceKind {
     const VERSION: u32 = 1;
     const MARKING: Marking = Marking::Sensitive;
     const SIGHT: Sight = Sight::Owner;
-    const AI_CEILING: AiCeiling = AiCeiling::None;
+    const AI_CEILING: AiCeiling = AiCeiling::Read;
 }
 
 impl Kind for PlaceKind {
