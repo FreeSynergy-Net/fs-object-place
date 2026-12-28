@@ -14,6 +14,8 @@ pub enum PlaceProblem {
     PlaceRange,
     /// A number that is not finite, or a negative uncertainty.
     OutOfRange,
+    /// A box whose southern edge is north of its northern one.
+    BoxOrder,
 }
 
 impl PlaceProblem {
@@ -25,6 +27,7 @@ impl PlaceProblem {
             Self::BadPlace => "BadPlace",
             Self::PlaceRange => "PlaceRange",
             Self::OutOfRange => "OutOfRange",
+            Self::BoxOrder => "BoxOrder",
         }
     }
 }

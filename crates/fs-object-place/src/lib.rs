@@ -6,13 +6,16 @@
 //! a composite) and an AI ceiling of none (the contract forces none for every masked kind). A change of any of the three is a change of the kind: the golden row in
 //! `tests/declaration.rs` turns red and forces the `VERSION` step in the same head.
 //!
-//! Not here: a name, an address, a shape (lines, areas), tiles and zoom (those belong to the map). The crate depends on `fs-object`
+//! The crate also holds the box [`Bounds`] (four checked edges; a box may cross the antimeridian). Not here: a name, an address, a shape
+//! (lines, areas), tiles and zoom (those belong to the map module and the tile object). The crate depends on `fs-object`
 //! only: no other FreeSynergy crate.
 
+mod bounds;
 mod kind;
 mod place;
 mod problem;
 
+pub use bounds::{Bounds, Latitude, Longitude};
 pub use kind::PlaceKind;
 pub use place::Place;
 pub use problem::PlaceProblem;
