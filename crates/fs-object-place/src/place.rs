@@ -52,7 +52,10 @@ impl Place {
         if !(-90.0..=90.0).contains(&lat) || !(-180.0..=180.0).contains(&lon) {
             return Err(PlaceProblem::PlaceRange);
         }
-        let lon = if lon.to_bits() == 180.0_f64.to_bits() {
+        // RFC 5870: at a pole the longitude means nothing and is written 0, so the text of a pole is one value.
+        let lon = if lat.abs().to_bits() == 90.0_f64.to_bits() {
+            0.0
+        } else if lon.to_bits() == 180.0_f64.to_bits() {
             -180.0
         } else {
             lon
