@@ -1,5 +1,6 @@
+# CI patch by sha (tool step for a branch; NEVER on a landing head).
 [registries.freesynergy]
-index = "https://github.com/FreeSynergy-Net/fs-crates"
+index = "sparse+https://raw.githubusercontent.com/FreeSynergy-Net/Repository/main/crates/"
 
 [patch.freesynergy]
-fs-object = { git = "https://github.com/FreeSynergy-Net/fs-core-object", rev = "fc7c33b9db9a38c87f7929a5646581e46def2c17" }
+fs-core-objects = { git = "https://github.com/FreeSynergy-Net/fs-core-objects", rev = "b83f01d171ad8a70f028467a87cf6224fb12f8e9" }
