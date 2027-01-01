@@ -15,7 +15,7 @@ fn the_golden_declaration_row_of_the_place_kind() {
         declaration_of::<PlaceKind>(),
         Declaration::new(Marking::Sensitive, Sight::Owner, AiCeiling::None)
     );
-    // the const asks for read; the contract (fs-object 0.9.0) still forces none for a masked kind until the consent and the host check exist
+    // the const asks for read; the contract (fs-object 0.10.0) still forces none for a masked kind until the consent and the host check exist
     assert_eq!(PlaceKind::AI_CEILING, AiCeiling::Read);
     assert_eq!(PlaceKind::VERSION, 1);
     assert_eq!(PlaceKind::NAME, "place");
